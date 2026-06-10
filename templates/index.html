@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Гостевая книга</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📖 Гостевая книга</h1>
+        
+        <!-- Блок авторизации -->
+        <div class="auth-links">
+            {% if logged_in %}
+                Вы вошли как <strong>{{ username }}</strong> |
+                <a href="/logout">🚪 Выйти</a> |
+                <a href="/delete-all">🗑 Удалить все</a>
+            {% else %}
+                <a href="/login">🔐 Войти</a> (admin / 123)
+            {% endif %}
+        </div>
+        
+        <!-- Счётчик сообщений -->
+        <div class="counter">
+            📊 Всего сообщений: {{ total_count }}
+        </div>
+        
+        <!-- Панель сортировки -->
+        <div class="sort-bar">
+            <span>📅 Сортировка:</span>
+            <a href="/sort/newest">Сначала новые</a> |
+            <a href="/sort/oldest">Сначала старые</a>
+        </div>
+        
+        <!-- Список сообщений -->
+        <h2>💬 Сообщения</h2>
+        
+        {% if messages %}
+            {% for msg in messages %}
+            <div class="message {% if msg.created_at == today %}fresh{% endif %}">
+                <strong>👤 {{ msg.name }}</strong>
+                <small>📅 {{ msg.created_at }}</small>
+                {% if logged_in %}
+                    <a href="/delete/{{ msg.id }}" class="delete-btn" 
+                       onclick="return confirm('Удалить сообщение?')">🗑 Удалить</a>
+                {% endif %}
+                <p>{{ msg.message }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">😊 Пока нет сообщений. Будьте первым!</p>
+        {% endif %}
+        
+        <!-- Форма добавления сообщения -->
+        <div class="add-form">
+            <h2>✏️ Оставить сообщение</h2>
+            <form method="POST" action="/add">
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <textarea name="message" placeholder="Ваше сообщение" rows="4" required></textarea>
+                <button type="submit">✉️ Отправить</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

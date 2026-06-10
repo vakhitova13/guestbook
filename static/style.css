@@ -1,0 +1,152 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+}
+
+/* Блок авторизации */
+.auth-links {
+    text-align: right;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.auth-links a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Счётчик */
+.counter {
+    background-color: #e9ecef;
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+/* Панель сортировки */
+.sort-bar {
+    background-color: #e8eaf6;
+    padding: 8px;
+    border-radius: 5px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.sort-bar a {
+    color: #5c6bc0;
+    text-decoration: none;
+}
+
+/* Сообщение */
+.message {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+    position: relative;
+}
+
+/* Свежие сообщения (сегодня) */
+.message.fresh {
+    background-color: #fff3cd;
+    padding: 12px;
+    border-radius: 8px;
+}
+
+.message strong {
+    color: #007bff;
+}
+
+.message small {
+    color: gray;
+    font-size: 0.8em;
+}
+
+/* Кнопка удаления */
+.delete-btn {
+    float: right;
+    color: red;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.delete-btn:hover {
+    color: darkred;
+}
+
+/* Пустое состояние */
+.empty {
+    text-align: center;
+    color: #666;
+    padding: 30px;
+}
+
+/* Форма добавления */
+.add-form {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0 15px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+button {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+/* Кнопка отмены */
+.cancel-btn {
+    display: inline-block;
+    background-color: #6c757d;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.cancel-btn:hover {
+    background-color: #5a6268;
+}
+
+/* Ошибка */
+.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+}

@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Удаление всех сообщений</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>⚠️ Удалить все сообщения?</h1>
+        <p>Это действие нельзя отменить!</p>
+        
+        <form method="POST" action="/delete-all-confirm">
+            <button type="submit" style="background-color: #dc3545;">Да, удалить всё</button>
+            <a href="/" class="cancel-btn">Отмена</a>
+        </form>
+    </div>
+</body>
+</html>
